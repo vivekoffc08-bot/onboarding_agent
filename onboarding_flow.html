@@ -1,623 +1,870 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Client Onboarding Flow — Phase 1</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #0a0a1a;
-            color: #e0e0e0;
-            min-height: 100vh;
-            overflow-x: hidden;
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0a0a1a;
+        color: #e0e0e0;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── Animated background ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 20%,
+            rgba(99, 102, 241, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(236, 72, 153, 0.06) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            rgba(16, 185, 129, 0.04) 0%,
+            transparent 60%
+          );
+        z-index: 0;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+
+      /* ── Header ── */
+      .header {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+
+      .header .badge {
+        display: inline-block;
+        background: linear-gradient(
+          135deg,
+          rgba(99, 102, 241, 0.2),
+          rgba(236, 72, 153, 0.2)
+        );
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        color: #a5b4fc;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 18px;
+        border-radius: 20px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .header h1 {
+        font-size: 42px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #f9a8d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+
+      .header p {
+        font-size: 17px;
+        color: #94a3b8;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* ── Flow Section ── */
+      .flow-section {
+        position: relative;
+      }
+
+      /* ── Vertical connector line ── */
+      .flow-section::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(
+          to bottom,
+          #6366f1 0%,
+          #8b5cf6 30%,
+          #ec4899 60%,
+          #10b981 100%
+        );
+        transform: translateX(-50%);
+        border-radius: 4px;
+        opacity: 0.4;
+      }
+
+      /* ── Step card ── */
+      .step {
+        position: relative;
+        width: 480px;
+        margin-bottom: 40px;
+        animation: fadeSlideUp 0.6s ease-out both;
+      }
+
+      .step:nth-child(odd) {
+        margin-left: calc(50% + 40px);
+      }
+      .step:nth-child(even) {
+        margin-left: calc(50% - 520px);
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
         }
-
-        /* ── Animated background ── */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: 
-                radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 60%);
-            z-index: 0;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
+      }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 24px 80px;
-        }
+      .step:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .step:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .step:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .step:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .step:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .step:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+      .step:nth-child(7) {
+        animation-delay: 0.7s;
+      }
+      .step:nth-child(8) {
+        animation-delay: 0.8s;
+      }
 
-        /* ── Header ── */
-        .header {
-            text-align: center;
-            margin-bottom: 56px;
-        }
+      /* ── Connector dot on center line ── */
+      .step::before {
+        content: "";
+        position: absolute;
+        top: 28px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 3px solid;
+        z-index: 2;
+      }
 
-        .header .badge {
-            display: inline-block;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            color: #a5b4fc;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 18px;
-            border-radius: 20px;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
+      .step:nth-child(odd)::before {
+        left: -49px;
+      }
+      .step:nth-child(even)::before {
+        right: -49px;
+      }
 
-        .header h1 {
-            font-size: 42px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #f9a8d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-            margin-bottom: 12px;
-        }
+      /* ── Connector arm ── */
+      .step::after {
+        content: "";
+        position: absolute;
+        top: 35px;
+        height: 2px;
+        width: 32px;
+        z-index: 1;
+      }
 
-        .header p {
-            font-size: 17px;
-            color: #94a3b8;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
+      .step:nth-child(odd)::after {
+        left: -33px;
+      }
+      .step:nth-child(even)::after {
+        right: -33px;
+      }
 
-        /* ── Flow Section ── */
-        .flow-section {
-            position: relative;
-        }
+      /* ── Card body ── */
+      .card {
+        border-radius: 16px;
+        padding: 28px 28px 24px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
 
-        /* ── Vertical connector line ── */
-        .flow-section::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(to bottom, #6366f1 0%, #8b5cf6 30%, #ec4899 60%, #10b981 100%);
-            transform: translateX(-50%);
-            border-radius: 4px;
-            opacity: 0.4;
-        }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
 
-        /* ── Step card ── */
-        .step {
-            position: relative;
-            width: 480px;
-            margin-bottom: 40px;
-            animation: fadeSlideUp 0.6s ease-out both;
-        }
+      .card .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
 
-        .step:nth-child(odd) { margin-left: calc(50% + 40px); }
-        .step:nth-child(even) { margin-left: calc(50% - 520px); }
+      .card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #fff;
+      }
 
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+      .card .desc {
+        font-size: 14px;
+        color: #b0bec5;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
 
-        .step:nth-child(1) { animation-delay: 0.1s; }
-        .step:nth-child(2) { animation-delay: 0.2s; }
-        .step:nth-child(3) { animation-delay: 0.3s; }
-        .step:nth-child(4) { animation-delay: 0.4s; }
-        .step:nth-child(5) { animation-delay: 0.5s; }
-        .step:nth-child(6) { animation-delay: 0.6s; }
-        .step:nth-child(7) { animation-delay: 0.7s; }
-        .step:nth-child(8) { animation-delay: 0.8s; }
+      .card .action-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 8px;
+        margin-right: 6px;
+        margin-bottom: 6px;
+      }
 
-        /* ── Connector dot on center line ── */
-        .step::before {
-            content: '';
-            position: absolute;
-            top: 28px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 3px solid;
-            z-index: 2;
-        }
+      .card .action-tag .icon {
+        font-size: 14px;
+      }
 
-        .step:nth-child(odd)::before { left: -49px; }
-        .step:nth-child(even)::before { right: -49px; }
+      /* ── Decision card (diamond shape feel) ── */
+      .decision-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
 
-        /* ── Connector arm ── */
-        .step::after {
-            content: '';
-            position: absolute;
-            top: 35px;
-            height: 2px;
-            width: 32px;
-            z-index: 1;
-        }
+      .outcome-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
 
-        .step:nth-child(odd)::after { left: -33px; }
-        .step:nth-child(even)::after { right: -33px; }
+      .outcome {
+        flex: 1;
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
 
-        /* ── Card body ── */
-        .card {
-            border-radius: 16px;
-            padding: 28px 28px 24px;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(20px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+      .outcome .label {
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
 
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .card .step-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #fff;
-        }
-
-        .card .desc {
-            font-size: 14px;
-            color: #b0bec5;
-            line-height: 1.7;
-            margin-bottom: 16px;
-        }
-
-        .card .action-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 8px;
-            margin-right: 6px;
-            margin-bottom: 6px;
-        }
-
-        .card .action-tag .icon { font-size: 14px; }
-
-        /* ── Decision card (diamond shape feel) ── */
-        .decision-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .outcome-row {
-            display: flex;
-            gap: 12px;
-            margin-top: 12px;
-        }
-
-        .outcome {
-            flex: 1;
-            padding: 14px 16px;
-            border-radius: 12px;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .outcome .label {
-            font-weight: 700;
-            font-size: 13px;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* ══════════════════════════════════════════
+      /* ══════════════════════════════════════════
            COLOR THEMES FOR EACH STEP
            ══════════════════════════════════════════ */
 
-        /* STEP 1: Trigger — Deep Indigo */
-        .theme-trigger .card {
-            background: linear-gradient(145deg, rgba(49, 46, 129, 0.6), rgba(30, 27, 75, 0.8));
-            border-color: rgba(99, 102, 241, 0.3);
-        }
-        .theme-trigger::before { border-color: #6366f1; background: #1e1b4b; }
-        .theme-trigger::after { background: #6366f1; }
-        .theme-trigger .step-number { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+      /* STEP 1: Trigger — Deep Indigo */
+      .theme-trigger .card {
+        background: linear-gradient(
+          145deg,
+          rgba(49, 46, 129, 0.6),
+          rgba(30, 27, 75, 0.8)
+        );
+        border-color: rgba(99, 102, 241, 0.3);
+      }
+      .theme-trigger::before {
+        border-color: #6366f1;
+        background: #1e1b4b;
+      }
+      .theme-trigger::after {
+        background: #6366f1;
+      }
+      .theme-trigger .step-number {
+        background: rgba(99, 102, 241, 0.2);
+        color: #a5b4fc;
+      }
 
-        /* STEP 2: Welcome Mail — Purple */
-        .theme-welcome .card {
-            background: linear-gradient(145deg, rgba(88, 28, 135, 0.5), rgba(59, 7, 100, 0.7));
-            border-color: rgba(168, 85, 247, 0.3);
-        }
-        .theme-welcome::before { border-color: #a855f7; background: #3b0764; }
-        .theme-welcome::after { background: #a855f7; }
-        .theme-welcome .step-number { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
-        .theme-welcome .action-tag { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+      /* STEP 2: Welcome Mail — Purple */
+      .theme-welcome .card {
+        background: linear-gradient(
+          145deg,
+          rgba(88, 28, 135, 0.5),
+          rgba(59, 7, 100, 0.7)
+        );
+        border-color: rgba(168, 85, 247, 0.3);
+      }
+      .theme-welcome::before {
+        border-color: #a855f7;
+        background: #3b0764;
+      }
+      .theme-welcome::after {
+        background: #a855f7;
+      }
+      .theme-welcome .step-number {
+        background: rgba(168, 85, 247, 0.2);
+        color: #c084fc;
+      }
+      .theme-welcome .action-tag {
+        background: rgba(168, 85, 247, 0.15);
+        color: #c084fc;
+      }
 
-        /* STEP 3: Payment Check — Blue */
-        .theme-payment .card {
-            background: linear-gradient(145deg, rgba(30, 58, 138, 0.5), rgba(23, 37, 84, 0.7));
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-        .theme-payment::before { border-color: #3b82f6; background: #172554; }
-        .theme-payment::after { background: #3b82f6; }
-        .theme-payment .step-number { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-        .theme-payment .outcome.yes { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); }
-        .theme-payment .outcome.yes .label { color: #34d399; }
-        .theme-payment .outcome.no { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); }
-        .theme-payment .outcome.no .label { color: #f87171; }
+      /* STEP 3: Payment Check — Blue */
+      .theme-payment .card {
+        background: linear-gradient(
+          145deg,
+          rgba(30, 58, 138, 0.5),
+          rgba(23, 37, 84, 0.7)
+        );
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+      .theme-payment::before {
+        border-color: #3b82f6;
+        background: #172554;
+      }
+      .theme-payment::after {
+        background: #3b82f6;
+      }
+      .theme-payment .step-number {
+        background: rgba(59, 130, 246, 0.2);
+        color: #93c5fd;
+      }
+      .theme-payment .outcome.yes {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+      .theme-payment .outcome.yes .label {
+        color: #34d399;
+      }
+      .theme-payment .outcome.no {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+      .theme-payment .outcome.no .label {
+        color: #f87171;
+      }
 
-        /* STEP 4: Bill Start — Amber/Orange */
-        .theme-bill .card {
-            background: linear-gradient(145deg, rgba(120, 53, 15, 0.5), rgba(69, 26, 3, 0.7));
-            border-color: rgba(245, 158, 11, 0.3);
-        }
-        .theme-bill::before { border-color: #f59e0b; background: #451a03; }
-        .theme-bill::after { background: #f59e0b; }
-        .theme-bill .step-number { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-        .theme-bill .action-tag { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
-        .theme-bill .decision-badge { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+      /* STEP 4: Bill Start — Amber/Orange */
+      .theme-bill .card {
+        background: linear-gradient(
+          145deg,
+          rgba(120, 53, 15, 0.5),
+          rgba(69, 26, 3, 0.7)
+        );
+        border-color: rgba(245, 158, 11, 0.3);
+      }
+      .theme-bill::before {
+        border-color: #f59e0b;
+        background: #451a03;
+      }
+      .theme-bill::after {
+        background: #f59e0b;
+      }
+      .theme-bill .step-number {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fbbf24;
+      }
+      .theme-bill .action-tag {
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+      }
+      .theme-bill .decision-badge {
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+      }
 
-        /* STEP 5: Bill Follow-up — Orange-Red */
-        .theme-billfollowup .card {
-            background: linear-gradient(145deg, rgba(154, 52, 18, 0.5), rgba(124, 45, 18, 0.7));
-            border-color: rgba(249, 115, 22, 0.3);
-        }
-        .theme-billfollowup::before { border-color: #f97316; background: #7c2d12; }
-        .theme-billfollowup::after { background: #f97316; }
-        .theme-billfollowup .step-number { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
-        .theme-billfollowup .action-tag { background: rgba(249, 115, 22, 0.15); color: #fb923c; }
+      /* STEP 5: Bill Follow-up — Orange-Red */
+      .theme-billfollowup .card {
+        background: linear-gradient(
+          145deg,
+          rgba(154, 52, 18, 0.5),
+          rgba(124, 45, 18, 0.7)
+        );
+        border-color: rgba(249, 115, 22, 0.3);
+      }
+      .theme-billfollowup::before {
+        border-color: #f97316;
+        background: #7c2d12;
+      }
+      .theme-billfollowup::after {
+        background: #f97316;
+      }
+      .theme-billfollowup .step-number {
+        background: rgba(249, 115, 22, 0.2);
+        color: #fb923c;
+      }
+      .theme-billfollowup .action-tag {
+        background: rgba(249, 115, 22, 0.15);
+        color: #fb923c;
+      }
 
-        /* STEP 6: Overdue / Sale Bill — Rose/Pink */
-        .theme-overdue .card {
-            background: linear-gradient(145deg, rgba(136, 19, 55, 0.5), rgba(76, 5, 25, 0.7));
-            border-color: rgba(236, 72, 153, 0.3);
-        }
-        .theme-overdue::before { border-color: #ec4899; background: #4c0519; }
-        .theme-overdue::after { background: #ec4899; }
-        .theme-overdue .step-number { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
-        .theme-overdue .action-tag { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; }
+      /* STEP 6: Overdue / Sale Bill — Rose/Pink */
+      .theme-overdue .card {
+        background: linear-gradient(
+          145deg,
+          rgba(136, 19, 55, 0.5),
+          rgba(76, 5, 25, 0.7)
+        );
+        border-color: rgba(236, 72, 153, 0.3);
+      }
+      .theme-overdue::before {
+        border-color: #ec4899;
+        background: #4c0519;
+      }
+      .theme-overdue::after {
+        background: #ec4899;
+      }
+      .theme-overdue .step-number {
+        background: rgba(236, 72, 153, 0.2);
+        color: #f9a8d4;
+      }
+      .theme-overdue .action-tag {
+        background: rgba(236, 72, 153, 0.15);
+        color: #f9a8d4;
+      }
 
-        /* STEP 7: Payment Follow-up — Red */
-        .theme-followup .card {
-            background: linear-gradient(145deg, rgba(127, 29, 29, 0.5), rgba(69, 10, 10, 0.7));
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-        .theme-followup::before { border-color: #ef4444; background: #450a0a; }
-        .theme-followup::after { background: #ef4444; }
-        .theme-followup .step-number { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-        .theme-followup .action-tag { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+      /* STEP 7: Payment Follow-up — Red */
+      .theme-followup .card {
+        background: linear-gradient(
+          145deg,
+          rgba(127, 29, 29, 0.5),
+          rgba(69, 10, 10, 0.7)
+        );
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+      .theme-followup::before {
+        border-color: #ef4444;
+        background: #450a0a;
+      }
+      .theme-followup::after {
+        background: #ef4444;
+      }
+      .theme-followup .step-number {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+      }
+      .theme-followup .action-tag {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+      }
 
-        /* STEP 8: Kick-off — Green */
-        .theme-kickoff .card {
-            background: linear-gradient(145deg, rgba(6, 78, 59, 0.6), rgba(2, 44, 34, 0.8));
-            border-color: rgba(16, 185, 129, 0.35);
-            box-shadow: 0 0 40px rgba(16, 185, 129, 0.1);
-        }
-        .theme-kickoff::before { border-color: #10b981; background: #022c22; }
-        .theme-kickoff::after { background: #10b981; }
-        .theme-kickoff .step-number { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-        .theme-kickoff .action-tag { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+      /* STEP 8: Kick-off — Green */
+      .theme-kickoff .card {
+        background: linear-gradient(
+          145deg,
+          rgba(6, 78, 59, 0.6),
+          rgba(2, 44, 34, 0.8)
+        );
+        border-color: rgba(16, 185, 129, 0.35);
+        box-shadow: 0 0 40px rgba(16, 185, 129, 0.1);
+      }
+      .theme-kickoff::before {
+        border-color: #10b981;
+        background: #022c22;
+      }
+      .theme-kickoff::after {
+        background: #10b981;
+      }
+      .theme-kickoff .step-number {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+      }
+      .theme-kickoff .action-tag {
+        background: rgba(16, 185, 129, 0.15);
+        color: #6ee7b7;
+      }
 
-        /* ── Loop indicator ── */
-        .loop-indicator {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 14px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px dashed rgba(255, 255, 255, 0.12);
-            font-size: 13px;
-            color: #94a3b8;
-        }
+      /* ── Loop indicator ── */
+      .loop-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+        font-size: 13px;
+        color: #94a3b8;
+      }
 
-        .loop-indicator .loop-icon {
-            font-size: 18px;
-        }
+      .loop-indicator .loop-icon {
+        font-size: 18px;
+      }
 
-        /* ── Legend ── */
-        .legend {
-            margin-top: 60px;
-            padding: 28px 32px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-        }
+      /* ── Legend ── */
+      .legend {
+        margin-top: 60px;
+        padding: 28px 32px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+      }
 
-        .legend h4 {
-            font-size: 16px;
-            font-weight: 700;
-            color: #e2e8f0;
-            margin-bottom: 16px;
-        }
+      .legend h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-bottom: 16px;
+      }
 
-        .legend-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 12px;
-        }
+      .legend-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+      }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: #94a3b8;
-        }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #94a3b8;
+      }
 
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 4px;
-            flex-shrink: 0;
-        }
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
 
-        /* ── Responsive ── */
-        @media (max-width: 1100px) {
-            .flow-section::before { left: 24px; }
-            .step { width: calc(100% - 60px); margin-left: 60px !important; }
-            .step::before { left: -45px !important; right: auto !important; }
-            .step::after { left: -29px !important; right: auto !important; }
+      /* ── Responsive ── */
+      @media (max-width: 1100px) {
+        .flow-section::before {
+          left: 24px;
         }
+        .step {
+          width: calc(100% - 60px);
+          margin-left: 60px !important;
+        }
+        .step::before {
+          left: -45px !important;
+          right: auto !important;
+        }
+        .step::after {
+          left: -29px !important;
+          right: auto !important;
+        }
+      }
 
-        @media (max-width: 600px) {
-            .header h1 { font-size: 28px; }
-            .card { padding: 20px; }
-            .outcome-row { flex-direction: column; }
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 28px;
         }
+        .card {
+          padding: 20px;
+        }
+        .outcome-row {
+          flex-direction: column;
+        }
+      }
     </style>
-</head>
-<body>
-
-<div class="container">
-
-    <!-- ── Header ── -->
-    <div class="header">
+  </head>
+  <body>
+    <div class="container">
+      <!-- ── Header ── -->
+      <div class="header">
         <div class="badge">Phase 1 · Section 1</div>
         <h1>Client Onboarding Flow</h1>
-        <p>From order approval to kick-off — every step automated, every action tracked.</p>
-    </div>
+        <p>
+          From order approval to kick-off — every step automated, every action
+          tracked.
+        </p>
+      </div>
 
-    <!-- ── Flow ── -->
-    <div class="flow-section">
-
+      <!-- ── Flow ── -->
+      <div class="flow-section">
         <!-- STEP 1: Order Approved -->
         <div class="step theme-trigger">
-            <div class="card">
-                <div class="step-number">⚡</div>
-                <h3>New Order Approved</h3>
-                <p class="desc">
-                    When a sales order's status changes to <strong>"Approved"</strong>, the onboarding agent activates automatically. 
-                    Only <strong>newly approved</strong> orders trigger this — old/existing approvals are ignored.
-                </p>
-                <span class="action-tag" style="background:rgba(99,102,241,0.15);color:#a5b4fc;">
-                    <span class="icon">📋</span> Recurring Sales Order
-                </span>
-                <span class="action-tag" style="background:rgba(99,102,241,0.15);color:#a5b4fc;">
-                    <span class="icon">🔒</span> State → Approved
-                </span>
-            </div>
+          <div class="card">
+            <div class="step-number">⚡</div>
+            <h3>New Order Approved</h3>
+            <p class="desc">
+              When a sales order's status changes to
+              <strong>"Approved"</strong>, the onboarding agent activates
+              automatically. Only <strong>newly approved</strong> orders trigger
+              this — old/existing approvals are ignored.
+            </p>
+            <span
+              class="action-tag"
+              style="background: rgba(99, 102, 241, 0.15); color: #a5b4fc"
+            >
+              <span class="icon">📋</span> Recurring Sales Order
+            </span>
+            <span
+              class="action-tag"
+              style="background: rgba(99, 102, 241, 0.15); color: #a5b4fc"
+            >
+              <span class="icon">🔒</span> State → Approved
+            </span>
+          </div>
         </div>
 
         <!-- STEP 2: Welcome Mail -->
         <div class="step theme-welcome">
-            <div class="card">
-                <div class="step-number">1</div>
-                <h3>Send Welcome Mail ✉️</h3>
-                <p class="desc">
-                    A professional <strong>welcome onboarding email</strong> is sent to the customer immediately. 
-                    This introduces them to the team and sets expectations for what comes next.
-                </p>
-                <span class="action-tag">
-                    <span class="icon">📧</span> Email to Customer
-                </span>
-                <span class="action-tag">
-                    <span class="icon">📝</span> Logged in Activity
-                </span>
-            </div>
+          <div class="card">
+            <div class="step-number">1</div>
+            <h3>Send Welcome Mail ✉️</h3>
+            <p class="desc">
+              A professional <strong>welcome onboarding email</strong> is sent
+              to the customer immediately. This introduces them to the team and
+              sets expectations for what comes next.
+            </p>
+            <span class="action-tag">
+              <span class="icon">📧</span> Email to Customer
+            </span>
+            <span class="action-tag">
+              <span class="icon">📝</span> Logged in Activity
+            </span>
+          </div>
         </div>
 
         <!-- STEP 3: Payment Check -->
         <div class="step theme-payment">
-            <div class="card">
-                <div class="step-number">2</div>
-                <div class="decision-badge" style="background:rgba(59,130,246,0.15);color:#93c5fd;">DECISION POINT</div>
-                <h3>Has the Client Paid? 💰</h3>
-                <p class="desc">
-                    The system checks the <strong>received amount</strong> on the order. 
-                    This check happens immediately after welcome mail, and keeps repeating at every follow-up.
-                </p>
-                <div class="outcome-row">
-                    <div class="outcome yes">
-                        <div class="label">✅ Yes, Paid</div>
-                        <div>Skip straight to <strong>Kick-off Mail</strong> with PPT attachment. 🎉</div>
-                    </div>
-                    <div class="outcome no">
-                        <div class="label">❌ Not Yet Paid</div>
-                        <div>Continue to bill tracking & payment follow-up below. ⬇️</div>
-                    </div>
-                </div>
+          <div class="card">
+            <div class="step-number">2</div>
+            <div
+              class="decision-badge"
+              style="background: rgba(59, 130, 246, 0.15); color: #93c5fd"
+            >
+              DECISION POINT
             </div>
+            <h3>Has the Client Paid? 💰</h3>
+            <p class="desc">
+              The system checks the <strong>received amount</strong> on the
+              order. This check happens immediately after welcome mail, and
+              keeps repeating at every follow-up.
+            </p>
+            <div class="outcome-row">
+              <div class="outcome yes">
+                <div class="label">✅ Yes, Paid</div>
+                <div>
+                  Skip straight to <strong>Kick-off Mail</strong> with PPT
+                  attachment. 🎉
+                </div>
+              </div>
+              <div class="outcome no">
+                <div class="label">❌ Not Yet Paid</div>
+                <div>
+                  Continue to bill tracking & payment follow-up below. ⬇️
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- STEP 4: Bill Start Date Track -->
         <div class="step theme-bill">
-            <div class="card">
-                <div class="step-number">3</div>
-                <div class="decision-badge">BILL START DATE TRACK</div>
-                <h3>Bill Due in 2 Days? 📅</h3>
-                <p class="desc">
-                    When the <strong>Bill Start Date</strong> is only <strong>2 days away</strong>, 
-                    an internal email is sent to the <strong>Implementation Team</strong> asking them to create the bill.
-                </p>
-                <span class="action-tag">
-                    <span class="icon">🏢</span> Internal Team Mail
-                </span>
-                <span class="action-tag">
-                    <span class="icon">⏰</span> Follow-up Set
-                </span>
-            </div>
+          <div class="card">
+            <div class="step-number">3</div>
+            <div class="decision-badge">BILL START DATE TRACK</div>
+            <h3>Bill Due in 2 Days? 📅</h3>
+            <p class="desc">
+              When the <strong>Bill Start Date</strong> is only
+              <strong>2 days away</strong>, an internal email is sent to the
+              <strong>Implementation Team</strong> asking them to create the
+              bill.
+            </p>
+            <span class="action-tag">
+              <span class="icon">🏢</span> Internal Team Mail
+            </span>
+            <span class="action-tag">
+              <span class="icon">⏰</span> Follow-up Set
+            </span>
+          </div>
         </div>
 
         <!-- STEP 5: Bill Follow-up -->
         <div class="step theme-billfollowup">
-            <div class="card">
-                <div class="step-number">3b</div>
-                <h3>Bill Not Created Yet? 🔁</h3>
-                <p class="desc">
-                    If the bill start date passes and the bill is <strong>still not created</strong>, 
-                    the system keeps reminding the internal team <strong>every 2 days</strong> until it's done.
-                </p>
-                <span class="action-tag">
-                    <span class="icon">📧</span> Repeat Internal Mail
-                </span>
-                <span class="action-tag">
-                    <span class="icon">📝</span> Logged in Activity
-                </span>
-                <div class="loop-indicator">
-                    <span class="loop-icon">🔄</span>
-                    <span>Repeats every <strong>2 days</strong> until bill is created. Old follow-up auto-replaced by new one.</span>
-                </div>
+          <div class="card">
+            <div class="step-number">3b</div>
+            <h3>Bill Not Created Yet? 🔁</h3>
+            <p class="desc">
+              If the bill start date passes and the bill is
+              <strong>still not created</strong>, the system keeps reminding the
+              internal team <strong>every 2 days</strong> until it's done.
+            </p>
+            <span class="action-tag">
+              <span class="icon">📧</span> Repeat Internal Mail
+            </span>
+            <span class="action-tag">
+              <span class="icon">📝</span> Logged in Activity
+            </span>
+            <div class="loop-indicator">
+              <span class="loop-icon">🔄</span>
+              <span
+                >Repeats every <strong>2 days</strong> until bill is created.
+                Old follow-up auto-replaced by new one.</span
+              >
             </div>
+          </div>
         </div>
 
         <!-- STEP 6: Sale Bill Date + 30 Days -->
         <div class="step theme-overdue">
-            <div class="card">
-                <div class="step-number">4</div>
-                <div class="decision-badge" style="background:rgba(236,72,153,0.15);color:#f9a8d4;">SALE BILL DATE TRACK</div>
-                <h3>30 Days Past Sale Bill Date 📆</h3>
-                <p class="desc">
-                    Once the bill exists, the system watches the <strong>Sale Bill Date</strong>. 
-                    After <strong>30 days</strong> pass, if payment is still pending — the customer gets a 
-                    <strong>call or reminder email</strong> for pending charges.
-                </p>
-                <span class="action-tag">
-                    <span class="icon">📞</span> Call / Mail Customer
-                </span>
-                <span class="action-tag">
-                    <span class="icon">⏰</span> Follow-up in 7 Days
-                </span>
+          <div class="card">
+            <div class="step-number">4</div>
+            <div
+              class="decision-badge"
+              style="background: rgba(236, 72, 153, 0.15); color: #f9a8d4"
+            >
+              SALE BILL DATE TRACK
             </div>
+            <h3>30 Days Past Sale Bill Date 📆</h3>
+            <p class="desc">
+              Once the bill exists, the system watches the
+              <strong>Sale Bill Date</strong>. After
+              <strong>30 days</strong> pass, if payment is still pending — the
+              customer gets a <strong>call or reminder email</strong> for
+              pending charges.
+            </p>
+            <span class="action-tag">
+              <span class="icon">📞</span> Call / Mail Customer
+            </span>
+            <span class="action-tag">
+              <span class="icon">⏰</span> Follow-up in 7 Days
+            </span>
+          </div>
         </div>
 
         <!-- STEP 7: Payment Follow-up Loop -->
         <div class="step theme-followup">
-            <div class="card">
-                <div class="step-number">4b</div>
-                <h3>Still Not Paid? Follow Up! 🔁</h3>
-                <p class="desc">
-                    If the customer hasn't paid, the system <strong>calls/mails them every 7 days</strong>. 
-                    Each follow-up is tracked in the activity stream with a count 
-                    <em>("Follow-up #1", "#2", "#3"...)</em>
-                </p>
-                <span class="action-tag">
-                    <span class="icon">📞</span> Repeat Call/Mail
-                </span>
-                <span class="action-tag">
-                    <span class="icon">📝</span> Follow-up #{n}
-                </span>
-                <div class="loop-indicator">
-                    <span class="loop-icon">🔄</span>
-                    <span>Repeats every <strong>7 days</strong> until payment is received. Old follow-up auto-replaced.</span>
-                </div>
+          <div class="card">
+            <div class="step-number">4b</div>
+            <h3>Still Not Paid? Follow Up! 🔁</h3>
+            <p class="desc">
+              If the customer hasn't paid, the system
+              <strong>calls/mails them every 7 days</strong>. Each follow-up is
+              tracked in the activity stream with a count
+              <em>("Follow-up #1", "#2", "#3"...)</em>
+            </p>
+            <span class="action-tag">
+              <span class="icon">📞</span> Repeat Call/Mail
+            </span>
+            <span class="action-tag">
+              <span class="icon">📝</span> Follow-up #{n}
+            </span>
+            <div class="loop-indicator">
+              <span class="loop-icon">🔄</span>
+              <span
+                >Repeats every <strong>7 days</strong> until payment is
+                received. Old follow-up auto-replaced.</span
+              >
             </div>
+          </div>
         </div>
 
         <!-- STEP 8: Kick-off Mail -->
         <div class="step theme-kickoff">
-            <div class="card">
-                <div class="step-number">✓</div>
-                <h3>Payment Received → Kick-off! 🚀</h3>
-                <p class="desc">
-                    The moment payment is confirmed — <strong>at any point in the flow</strong> — 
-                    the customer receives the <strong>Kick-off Mail</strong> with the 
-                    <strong>PPT presentation attached</strong>. Onboarding Phase 1 is complete!
-                </p>
-                <span class="action-tag">
-                    <span class="icon">📧</span> Kick-off Mail
-                </span>
-                <span class="action-tag">
-                    <span class="icon">📎</span> PPT Attached
-                </span>
-                <span class="action-tag">
-                    <span class="icon">🎉</span> Phase 1 Done
-                </span>
-            </div>
+          <div class="card">
+            <div class="step-number">✓</div>
+            <h3>Payment Received → Kick-off! 🚀</h3>
+            <p class="desc">
+              The moment payment is confirmed —
+              <strong>at any point in the flow</strong> — the customer receives
+              the <strong>Kick-off Mail</strong> with the
+              <strong>PPT presentation attached</strong>. Onboarding Phase 1 is
+              complete!
+            </p>
+            <span class="action-tag">
+              <span class="icon">📧</span> Kick-off Mail
+            </span>
+            <span class="action-tag">
+              <span class="icon">📎</span> PPT Attached
+            </span>
+            <span class="action-tag">
+              <span class="icon">🎉</span> Phase 1 Done
+            </span>
+          </div>
         </div>
+      </div>
 
-    </div>
-
-    <!-- ── Legend ── -->
-    <div class="legend">
+      <!-- ── Legend ── -->
+      <div class="legend">
         <h4>🗂️ Quick Reference</h4>
         <div class="legend-grid">
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#6366f1;"></div>
-                <span>Trigger — Order Approved</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#a855f7;"></div>
-                <span>Welcome Mail to Customer</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#3b82f6;"></div>
-                <span>Payment Check (Decision)</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#f59e0b;"></div>
-                <span>Bill Start Date → Internal Team</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#f97316;"></div>
-                <span>Bill Follow-up (Every 2 Days)</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#ec4899;"></div>
-                <span>Sale Bill Date + 30 Days → Customer</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#ef4444;"></div>
-                <span>Payment Follow-up (Every 7 Days)</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-dot" style="background:#10b981;"></div>
-                <span>✅ Kick-off Mail + PPT (Done!)</span>
-            </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #6366f1"></div>
+            <span>Trigger — Order Approved</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #a855f7"></div>
+            <span>Welcome Mail to Customer</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #3b82f6"></div>
+            <span>Payment Check (Decision)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #f59e0b"></div>
+            <span>Bill Start Date → Internal Team</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #f97316"></div>
+            <span>Bill Follow-up (Every 2 Days)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #ec4899"></div>
+            <span>Sale Bill Date + 30 Days → Customer</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #ef4444"></div>
+            <span>Payment Follow-up (Every 7 Days)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #10b981"></div>
+            <span>✅ Kick-off Mail + PPT (Done!)</span>
+          </div>
         </div>
+      </div>
     </div>
-
-</div>
-
-</body>
+  </body>
 </html>
